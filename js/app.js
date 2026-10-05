@@ -43,4 +43,154 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
+
+  document.querySelectorAll(".category-filters").forEach((filters) => {
+    const section = filters.closest(".achievements-section");
+    const buttons = filters.querySelectorAll("button[data-filter]");
+    const publications = section?.querySelectorAll(".achievement-publication[data-category]");
+
+    if (!publications || buttons.length === 0) {
+      return;
+    }
+
+    const applyFilter = (filter) => {
+      publications.forEach((publication) => {
+        publication.hidden = filter !== "all" && publication.dataset.category !== filter;
+      });
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const { filter } = button.dataset;
+
+        buttons.forEach((filterButton) => {
+          const isActive = filterButton === button;
+          filterButton.classList.toggle("is-selected", isActive);
+          filterButton.setAttribute("aria-pressed", String(isActive));
+        });
+
+        applyFilter(filter);
+      });
+    });
+
+    applyFilter("all");
+  });
+
+  const lightbox = document.querySelector(".gallery-lightbox");
+
+  if (lightbox) {
+    const image = lightbox.querySelector(".gallery-lightbox-image");
+    const closeButton = lightbox.querySelector(".gallery-lightbox-close");
+    const previousButton = lightbox.querySelector(".gallery-lightbox-previous");
+    const nextButton = lightbox.querySelector(".gallery-lightbox-next");
+    let activePhotos = [];
+    let currentIndex = 0;
+    let lastFocusedPhoto = null;
+
+    lightbox.classList.remove("is-open");
+    lightbox.hidden = true;
+    document.body.classList.remove("has-gallery-lightbox");
+
+    const showPhoto = (index) => {
+      if (activePhotos.length === 0) {
+        return;
+      }
+
+      currentIndex = (index + activePhotos.length) % activePhotos.length;
+      const photoImage = activePhotos[currentIndex].querySelector("img");
+      image.src = photoImage.currentSrc || photoImage.src;
+      image.alt = photoImage.alt;
+    };
+
+    const openLightbox = (photos, index) => {
+      activePhotos = photos;
+      lastFocusedPhoto = photos[index];
+      showPhoto(index);
+      lightbox.hidden = false;
+      lightbox.classList.add("is-open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.classList.add("has-gallery-lightbox");
+      closeButton.focus();
+    };
+
+    const closeLightbox = () => {
+      lightbox.classList.remove("is-open");
+      lightbox.hidden = true;
+      lightbox.setAttribute("aria-hidden", "true");
+      image.removeAttribute("src");
+      image.alt = "";
+      activePhotos = [];
+      document.body.classList.remove("has-gallery-lightbox");
+      lastFocusedPhoto?.focus();
+    };
+
+    const makeGalleryInteractive = (selector, label) => {
+      const photos = Array.from(document.querySelectorAll(selector));
+
+      photos.forEach((photo, index) => {
+        if (photo.tagName !== "BUTTON") {
+          photo.tabIndex = 0;
+          photo.setAttribute("role", "button");
+          photo.setAttribute("aria-label", `Abrir ${label} ${index + 1}`);
+          photo.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              openLightbox(photos, index);
+            }
+          });
+        }
+
+        photo.addEventListener("click", () => openLightbox(photos, index));
+      });
+    };
+
+    makeGalleryInteractive(".memory-gallery .memory-photo", "fotografía histórica");
+    makeGalleryInteractive(".recent-gallery .recent-photo", "fotografía");
+
+    closeButton.addEventListener("click", closeLightbox);
+    previousButton.addEventListener("click", () => showPhoto(currentIndex - 1));
+    nextButton.addEventListener("click", () => showPhoto(currentIndex + 1));
+
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (!lightbox.classList.contains("is-open")) {
+        return;
+      }
+
+      if (event.key === "Escape") {
+        closeLightbox();
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        showPhoto(currentIndex - 1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        showPhoto(currentIndex + 1);
+      }
+    });
+  }
+
+  document.querySelectorAll(".suggestions-form").forEach((form) => {
+    const status = form.querySelector(".form-status");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      status.textContent = "El formulario está listo para ser conectado a un servicio de envío.";
+      status.hidden = false;
+    });
+
+    form.addEventListener("input", () => {
+      status.hidden = true;
+    });
+  });
 });

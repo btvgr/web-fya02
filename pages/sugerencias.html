@@ -26,5 +26,90 @@
         </ul>
       </nav>
     </header>
+
+    <main class="suggestions-page">
+      <section class="inner-hero suggestions-hero" aria-labelledby="suggestions-title">
+        <div class="inner-hero-content">
+          <p class="section-eyebrow">ESTAMOS PARA ESCUCHARTE</p>
+          <h1 id="suggestions-title">SUGERENCIAS</h1>
+          <p>Queremos escucharte. Envíanos tus preguntas, solicitudes o sugerencias para seguir mejorando como comunidad educativa.</p>
+        </div>
+      </section>
+
+      <section class="suggestions-contact-section" aria-labelledby="form-title">
+        <div class="suggestions-layout">
+          <div class="suggestions-form-intro">
+            <h2 id="form-title">¿TIENES ALGUNA DUDA?</h2>
+            <p class="suggestions-kicker">CONTÁCTATE CON NOSOTROS</p>
+          </div>
+
+          <!-- PENDIENTE: conectar formulario a servicio de envío real -->
+          <form class="suggestions-form" action="#" method="post">
+            <div class="suggestions-form-grid">
+              <div class="form-field">
+                <label for="full-name">Nombre y apellidos <span aria-hidden="true">*</span></label>
+                <input id="full-name" name="full-name" type="text" autocomplete="name" required>
+              </div>
+              <div class="form-field">
+                <label for="email">Correo electrónico <span aria-hidden="true">*</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div class="form-field">
+                <label for="phone">Número de celular</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel">
+              </div>
+              <div class="form-field">
+                <label for="inquiry-type">Tipo de consulta <span aria-hidden="true">*</span></label>
+                <select id="inquiry-type" name="inquiry-type" required>
+                  <option value="" selected disabled>Selecciona una opción</option>
+                  <option value="pregunta">Pregunta</option>
+                  <option value="sugerencia">Sugerencia</option>
+                  <option value="solicitud">Solicitud</option>
+                  <option value="reclamo">Reclamo</option>
+                  <option value="otro">Otro</option>
+                </select>
+              </div>
+              <div class="form-field form-field--full">
+                <label for="subject">Asunto <span aria-hidden="true">*</span></label>
+                <input id="subject" name="subject" type="text" autocomplete="off" required>
+              </div>
+              <div class="form-field form-field--full">
+                <label for="message">Mensaje <span aria-hidden="true">*</span></label>
+                <textarea id="message" name="message" rows="7" required></textarea>
+              </div>
+            </div>
+            <button class="suggestions-submit" type="submit">ENVIAR MENSAJE</button>
+            <p class="form-privacy">Los datos ingresados serán utilizados únicamente para atender tu consulta o solicitud.</p>
+            <p class="form-status" role="status" aria-live="polite" hidden></p>
+          </form>
+
+          <aside class="alternative-contact" aria-labelledby="alternative-contact-title">
+            <h2 id="alternative-contact-title">TAMBIÉN PUEDES CONTACTARNOS</h2>
+            <p>Si prefieres, también puedes comunicarte directamente con la institución mediante nuestros canales de contacto.</p>
+            <dl>
+              <div>
+                <dt>Teléfono</dt>
+                <dd><a href="tel:+5115682035">(01) 5682035</a></dd>
+              </div>
+              <div>
+                <dt>Correo</dt>
+                <dd><a href="mailto:fyape02@hotmail.com">fyape02@hotmail.com</a></dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div><p class="footer-name">I.E. Fe y Alegría 02</p><p class="footer-copy">© 2026 I.E. Fe y Alegría 02</p></div>
+        <nav aria-label="Navegación secundaria">
+          <ul class="footer-links">
+            <li><a href="../index.html">Inicio</a></li><li><a href="orgullo.html">Orgullo FYA</a></li><li><a href="noticias.html">FYA Noticias</a></li><li><a href="aniversario.html">Especial 60 años</a></li><li><a href="cultura.html">Cultura</a></li><li><a href="sugerencias.html">Sugerencias</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
   </body>
 </html>

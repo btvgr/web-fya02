@@ -44,17 +44,17 @@
             <h2 id="achievements-title">NUESTROS LOGROS</h2>
           </div>
           <div class="category-filters" aria-label="Categorías de logros">
-            <button class="is-selected" type="button" aria-pressed="true">TODOS</button>
-            <button type="button" aria-pressed="false">INGRESO UNIVERSITARIO</button>
-            <button type="button" aria-pressed="false">ARTE Y CULTURA</button>
-            <button type="button" aria-pressed="false">MATEMÁTICA</button>
-            <button type="button" aria-pressed="false">CIENCIA E INVESTIGACIÓN</button>
-            <button type="button" aria-pressed="false">EMPRENDIMIENTO</button>
+            <button class="is-selected" type="button" data-filter="all" aria-pressed="true">TODOS</button>
+            <button type="button" data-filter="ingreso" aria-pressed="false">INGRESO UNIVERSITARIO</button>
+            <button type="button" data-filter="arte" aria-pressed="false">ARTE Y CULTURA</button>
+            <button type="button" data-filter="matematica" aria-pressed="false">MATEMÁTICA</button>
+            <button type="button" data-filter="ciencia" aria-pressed="false">CIENCIA E INVESTIGACIÓN</button>
+            <button type="button" data-filter="emprendimiento" aria-pressed="false">EMPRENDIMIENTO</button>
           </div>
         </div>
 
         <div class="achievement-grid achievement-grid--videos">
-          <article class="achievement-card achievement-publication">
+          <article class="achievement-card achievement-publication" data-category="ingreso">
             <div class="facebook-video">
               <iframe
                 src="https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1835297684559885%2F&show_text=false&width=560&t=0"
@@ -74,7 +74,7 @@
             </div>
           </article>
 
-          <article class="achievement-card achievement-publication">
+          <article class="achievement-card achievement-publication" data-category="emprendimiento">
             <div class="facebook-video">
               <iframe
                 src="https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F4332467263684756%2F&show_text=false&width=560&t=0"
@@ -94,7 +94,7 @@
             </div>
           </article>
 
-          <article class="achievement-card achievement-publication">
+          <article class="achievement-card achievement-publication" data-category="arte">
             <div class="facebook-video">
               <iframe
                 src="https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2006423620070700%2F&show_text=false&width=560&t=0"
@@ -114,7 +114,7 @@
             </div>
           </article>
 
-          <article class="achievement-card achievement-publication">
+          <article class="achievement-card achievement-publication" data-category="ciencia">
             <div class="facebook-video">
               <iframe
                 src="https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F28369214522699447%2F&show_text=false&width=560&t=0"
@@ -135,7 +135,7 @@
             </div>
           </article>
 
-          <article class="achievement-card achievement-publication">
+          <article class="achievement-card achievement-publication" data-category="matematica">
             <div class="facebook-video">
               <iframe
                 src="https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1232578876614708%2F&show_text=false&width=560&t=0"
@@ -155,7 +155,7 @@
             </div>
           </article>
 
-          <article class="achievement-card achievement-publication">
+          <article class="achievement-card achievement-publication" data-category="arte">
             <div class="facebook-video">
               <iframe
                 src="https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F948126634999199%2F&show_text=false&width=560&t=0"
@@ -176,7 +176,7 @@
             </div>
           </article>
 
-          <article class="achievement-card achievement-publication">
+          <article class="achievement-card achievement-publication" data-category="arte">
             <div class="facebook-video">
               <iframe
                 src="https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1434792575236500%2F&show_text=false&width=560&t=0"
@@ -197,7 +197,7 @@
             </div>
           </article>
 
-          <article class="achievement-card achievement-publication">
+          <article class="achievement-card achievement-publication" data-category="ingreso">
             <div class="facebook-video">
               <iframe
                 src="https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1035678442486340%2F&show_text=false&width=560&t=0"
