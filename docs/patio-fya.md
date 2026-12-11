@@ -1,0 +1,32 @@
+# Patio FYA
+
+La ruta `pages/patio-fya.html` sirve una demostración estática. `js/patio-fya.js` contiene seis temas ficticios y sus respuestas. Los formularios permiten probar la interfaz con texto ficticio, tienen el envío deshabilitado y descartan el borrador al cerrar. La moderación cambia solo los ejemplos en memoria y se reinicia al recargar. La política de seguridad de contenido de esta página bloquea conexiones de la demo y la navegación mediante formularios.
+
+## Tablas propuestas para Supabase
+
+| Tabla | Datos mínimos | Acceso previsto |
+| --- | --- | --- |
+| `patio_profiles` | ID público independiente del ID de Auth, seudónimo único y código de avatar del catálogo | Las cuentas aprobadas reciben únicamente el ID público, el seudónimo y el avatar de autores de contenido visible. La vinculación con Auth vive en la tabla de acceso privada. |
+| `patio_access` | ID de Auth, ID de perfil, rol (`member`, `moderator`, `admin`), estado (`pending`, `approved`, `suspended`), fecha e ID del administrador responsable | Esquema privado, sin lectura ni escritura directa desde el cliente. El servidor comprueba el estado y el rol actual en cada operación. Solo administradores autorizados gestionan permisos. |
+| `patio_posts` | ID, ID público de autor, categoría del catálogo, título de hasta 120 caracteres, mensaje de hasta 1.000 caracteres, estado y fechas | El foro muestra únicamente temas aprobados a miembros aprobados. El autor puede consultar el estado de su envío mediante un endpoint separado. Moderadores autorizados revisan los pendientes. |
+| `patio_comments` | ID, ID del tema, ID público de autor, mensaje de hasta 1.000 caracteres, estado y fechas | Se muestran comentarios aprobados solo si el tema sigue aprobado. Se aplica la misma privacidad de revisión que a los temas. |
+| `patio_reports` | ID, ID privado de quien reporta, exactamente un ID de tema o de comentario, motivo de un catálogo, estado y fecha | Un miembro aprobado puede reportar contenido visible. Solo moderadores y administradores autorizados leen la cola. El reporte y la identidad de quien reportó quedan fuera del feed. |
+| `patio_moderation` | ID, ID privado de quien moderó, ID del tema o comentario, ID de reporte opcional, acción, estado anterior y nuevo, motivo y fecha | Registro restringido a personal autorizado. Se escribe en la misma transacción que cambia el estado del contenido. |
+
+Usar claves foráneas, estados y categorías enumerados, fechas asignadas por el servidor y restricciones de longitud y contenido no vacío tras recortar espacios. Mantener los correos en Supabase Auth. El foro usa seudónimos y avatares del catálogo. Excluir nombres completos, teléfonos, direcciones, ubicación, sección, adjuntos y mensajería privada del contrato y de la interfaz.
+
+## Reglas del servidor y RLS
+
+- Activar RLS en todas las tablas del foro. Revocar privilegios predeterminados a `anon` y `authenticated`, y otorgar solo los necesarios. Impedir que usuarios anónimos, cuentas pendientes o suspendidas lean contenido real, incluso por URL directa, recuentos o búsqueda. Revisar que cualquier vista o función expuesta conserve las restricciones. [RLS en Supabase](https://supabase.com/docs/guides/database/postgres/row-level-security)
+- Invitar a las cuentas por un flujo del colegio y desactivar el registro abierto y las sesiones anónimas. Aprobar el acceso desde una función reservada a administradores autorizados. Obtener identidad de una sesión verificada y consultar `patio_access` en cada operación, de modo que una suspensión tenga efecto aun con una sesión vigente. Nunca aceptar el rol, el identificador de autor ni los permisos del cuerpo de la solicitud. [Invitaciones con Supabase Auth](https://supabase.com/docs/reference/javascript/auth-admin-inviteuserbyemail)
+- Exponer operaciones acotadas para listar, abrir conversación, crear tema, comentar, reportar, revisar y moderar. Validar en el servidor categoría, longitudes, motivo, pertenencia, estado del tema y límites de frecuencia. Toda creación de tema o comentario comienza en `pending`. Mantener el cuerpo en texto plano, mostrarlo como texto y revisar que no exponga datos personales antes de autorizarlo.
+- Permitir solo estas transiciones de contenido por personal autorizado: `pending → approved | rejected`, `approved → hidden`, `hidden → approved`, y `→ deleted` desde estados revisables. Rechazar transiciones concurrentes que partan de un estado desactualizado. Ocultar o eliminar un tema debe retirarlo junto con sus comentarios, sus resultados de búsqueda y sus recuentos. Registrar las transiciones en una transacción y aplicar una política de retención para contenido eliminado y registros.
+- Si se usan RPC privilegiadas, restringir `EXECUTE`, fijar `search_path`, calificar los nombres de esquema y comprobar identidad, aprobación, rol y objetivo dentro de cada operación. El navegador puede usar una clave publicable junto con la sesión. Las claves secretas y `service_role` quedan únicamente en el servidor. [Funciones de base de datos](https://supabase.com/docs/guides/database/functions) · [Claves de API](https://supabase.com/docs/guides/getting-started/api-keys)
+
+## Pasos para activar el foro
+
+1. Designar administradores y moderadores del colegio, acordar el flujo de revisión y de atención de reportes y definir la retención de datos.
+2. Crear un entorno Supabase de pruebas con datos ficticios. Implementar y probar las migraciones, las políticas RLS, las operaciones del servidor y el flujo de invitación, aprobación y suspensión. El proyecto actual solo contiene la interfaz estática.
+3. Conectar un adaptador de datos propio de Patio a la API autenticada. Habilitar la interfaz real solo tras confirmar la aprobación. Sustituir la simulación de moderación por una vista restringida al personal. Ajustar `connect-src` al origen autorizado de la API y mantener el formulario sin navegación directa si usa JavaScript.
+4. Probar con cuentas anónimas, pendientes, aprobadas, suspendidas, moderadoras y administradoras. Cubrir lectura y escritura directa por la API, cambios de rol, autoría, publicaciones y comentarios pendientes, contenido de temas ocultos, reportes privados, elevación de privilegios, validación de texto, concurrencia y límites de frecuencia. Revisar que los errores y registros no expongan datos innecesarios.
+5. Activar primero para un grupo escolar aprobado, con moderación operativa y una forma de volver a la demostración si se debe suspender el servicio. El acceso al contenido real seguirá reservado a cuentas aprobadas.

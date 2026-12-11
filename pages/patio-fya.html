@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es" class="patio-document">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Demostración de Patio FYA, el espacio estudiantil de Fe y Alegría 02.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+    <title>Patio FYA | Fe y Alegría 02</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/patio-fya.css">
+    <script src="../js/app.js" defer></script>
+    <script src="../js/patio-fya.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a class="brand" href="../index.html" aria-label="Ir al inicio de Fe y Alegría 02">
+          <img src="../assets/logo/logo-fya.png" alt="Logo de Fe y Alegría 02">
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="patio-menu">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="patio-menu">
+          <li><a href="../index.html">INICIO</a></li>
+          <li><a href="orgullo.html">ORGULLO FYA</a></li>
+          <li><a href="noticias.html">FYA NOTICIAS</a></li>
+          <li><a href="aniversario.html">ESPECIAL 60 AÑOS</a></li>
+          <li><a href="cultura.html">CULTURA</a></li>
+          <li><a class="nav-suggestions" href="sugerencias.html">SUGERENCIAS</a></li>
+          <li><a class="nav-patio is-active" href="patio-fya.html" aria-current="page">PATIO FYA</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="patio-page">
+      <section class="patio-hero" aria-labelledby="patio-title">
+        <div class="patio-wrap patio-hero-layout">
+          <div>
+            <p class="patio-hero-label">Espacio estudiantil <span aria-hidden="true"></span> Fe y Alegría 02</p>
+            <h1 id="patio-title">PATIO <span>FYA</span></h1>
+            <p class="patio-tagline">Tu espacio, tus ideas, nuestra comunidad.</p>
+            <a class="patio-button patio-button--mint" href="#temas-patio">Explorar temas <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="patio-hero-art" aria-hidden="true">
+            <div class="patio-art-orbit"></div>
+            <div class="patio-art-ball"></div>
+            <div class="patio-art-reply"><i></i><i></i><i></i></div>
+            <div class="patio-art-thread"><i></i><i></i><i></i></div>
+            <div class="patio-art-spark">✦</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="patio-wrap">
+        <div class="patio-demo">
+          <span class="patio-demo-tag">Demostración</span>
+          <p>Los temas, respuestas y perfiles son ficticios. La comunidad todavía no está habilitada para publicar, comentar ni enviar reportes.</p>
+          <a href="#reglas-patio">Leer reglas</a>
+        </div>
+        <noscript><p>Activa JavaScript para explorar los temas de la demostración.</p></noscript>
+
+        <div class="patio-layout">
+          <section class="patio-feed" id="temas-patio" aria-labelledby="patio-feed-title">
+            <div class="patio-feed-heading">
+              <h2 id="patio-feed-title">Temas del patio</h2>
+              <button class="patio-button patio-button--primary" type="button" data-patio-open="patio-compose" hidden><span aria-hidden="true">+</span> Nuevo tema</button>
+            </div>
+            <div class="patio-filters" data-patio-filters hidden>
+              <label for="patio-search">Buscar temas</label>
+              <div class="patio-search">
+                <input id="patio-search" type="search" placeholder="Busca por tema, categoría o seudónimo">
+              </div>
+              <div class="patio-chips" role="group" aria-label="Filtrar por categoría"></div>
+            </div>
+            <p class="patio-count" data-patio-count role="status"></p>
+            <div class="patio-topics" data-patio-topics></div>
+            <div class="patio-empty" data-patio-empty hidden>
+              <p>No hay temas de ejemplo que coincidan con tu búsqueda.</p>
+              <button type="button" class="patio-button patio-button--secondary" data-patio-reset>Limpiar filtros</button>
+            </div>
+          </section>
+
+          <aside class="patio-sidebar" id="reglas-patio" aria-labelledby="patio-rules-title">
+            <div class="patio-rules">
+              <span class="patio-rules-icon" aria-hidden="true">♥</span>
+              <h2 id="patio-rules-title">Cuidemos el patio</h2>
+              <ul>
+                <li>Conversa con respeto. Cuestiona las ideas sin atacar a las personas.</li>
+                <li>Usa un seudónimo. Evita compartir nombres completos, teléfonos, direcciones, ubicaciones o secciones propias o de otras personas.</li>
+                <li>Reporta el acoso, las amenazas o el contenido que exponga datos personales.</li>
+              </ul>
+              <p>Cuando abra el foro, solo podrán participar las cuentas aprobadas por el colegio. Cada tema y respuesta pasarán por revisión antes de aparecer.</p>
+            </div>
+            <div class="patio-moderation-preview" data-patio-moderation hidden>
+              <h3>Moderación de ejemplo</h3>
+              <p>Explora cómo se revisaría un reporte sobre contenido ficticio.</p>
+              <button class="patio-button patio-button--secondary" type="button" data-patio-open="patio-moderation">Abrir demo de moderación</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <dialog class="patio-dialog" id="patio-compose" aria-labelledby="patio-compose-title">
+        <div class="patio-dialog-heading">
+          <h2 id="patio-compose-title">Nuevo tema</h2>
+          <button class="patio-close" type="button" data-patio-close aria-label="Cerrar formulario">×</button>
+        </div>
+        <p class="patio-dialog-note">Prueba el formulario con datos ficticios. Tu borrador se descarta al cerrar. En el foro habilitado, los temas pasarán por revisión.</p>
+        <form class="patio-demo-form" method="dialog">
+          <label for="patio-category">Categoría</label>
+          <select id="patio-category" required>
+            <option value="">Elige una categoría</option>
+          </select>
+          <label for="patio-subject">Título</label>
+          <input id="patio-subject" type="text" maxlength="120" autocomplete="off" required>
+          <label for="patio-message">Mensaje</label>
+          <textarea id="patio-message" rows="5" maxlength="1000" aria-describedby="patio-privacy patio-message-count" required></textarea>
+          <p class="patio-field-note" id="patio-message-count" data-patio-character-count>0 / 1000</p>
+          <p class="patio-field-note" id="patio-privacy">Evita incluir datos personales, incluso en esta prueba.</p>
+          <button class="patio-button patio-button--secondary" type="submit" disabled>Publicar · deshabilitado en la demo</button>
+        </form>
+      </dialog>
+
+      <dialog class="patio-dialog patio-dialog--thread" id="patio-thread" aria-labelledby="patio-thread-title">
+        <div class="patio-dialog-heading">
+          <h2 id="patio-thread-title">Conversación de ejemplo</h2>
+          <button class="patio-close" type="button" data-patio-close aria-label="Cerrar conversación">×</button>
+        </div>
+        <div data-patio-original></div>
+        <section class="patio-replies" aria-labelledby="patio-replies-title">
+          <h3 id="patio-replies-title">Respuestas</h3>
+          <div data-patio-replies></div>
+        </section>
+        <form class="patio-demo-form" method="dialog">
+          <label for="patio-reply">Escribir una respuesta</label>
+          <textarea id="patio-reply" rows="3" maxlength="1000" aria-describedby="patio-reply-note" required></textarea>
+          <p class="patio-field-note" id="patio-reply-note">Máximo 1000 caracteres. Evita incluir datos personales. En la demo puedes probar este campo con texto ficticio.</p>
+          <button class="patio-button patio-button--secondary" type="submit" disabled>Comentar · deshabilitado en la demo</button>
+        </form>
+      </dialog>
+
+      <dialog class="patio-dialog" id="patio-moderation" aria-labelledby="patio-moderation-title">
+        <div class="patio-dialog-heading">
+          <h2 id="patio-moderation-title">Moderación de ejemplo</h2>
+          <button class="patio-close" type="button" data-patio-close aria-label="Cerrar moderación">×</button>
+        </div>
+        <p class="patio-dialog-note">Ocultar, restaurar o eliminar cambia solo los ejemplos de esta pestaña. Al recargar, los ejemplos vuelven a su estado inicial.</p>
+        <div class="patio-mod-items" data-patio-mod-items></div>
+        <p class="patio-field-note" data-patio-mod-status role="status"></p>
+      </dialog>
+
+      <template id="patio-topic-template">
+        <article class="patio-topic">
+          <header class="patio-card-header">
+            <span class="patio-avatar" data-avatar aria-hidden="true"></span>
+            <div class="patio-byline"><strong data-author></strong><time></time></div>
+            <span class="patio-category" data-category></span>
+          </header>
+          <h3 data-title></h3>
+          <p class="patio-user-text" data-message></p>
+          <footer class="patio-card-footer">
+            <span class="patio-comment-count"><i aria-hidden="true"></i><span data-reply-count></span></span>
+            <button class="patio-button patio-button--thread" type="button" data-patio-thread>Ver conversación <span aria-hidden="true">↗</span></button>
+          </footer>
+        </article>
+      </template>
+
+      <template id="patio-reply-template">
+        <article class="patio-reply">
+          <header class="patio-card-header">
+            <span class="patio-avatar" data-avatar aria-hidden="true"></span>
+            <div class="patio-byline"><strong data-author></strong><time></time></div>
+          </header>
+          <p class="patio-user-text" data-message></p>
+        </article>
+      </template>
+
+      <template id="patio-report-template">
+        <details class="patio-report">
+          <summary>Reportar contenido</summary>
+          <form class="patio-demo-form" method="dialog">
+            <label>Motivo del reporte
+              <select required>
+                <option value="">Elige un motivo</option>
+                <option>Acoso o ataques personales</option>
+                <option>Información personal</option>
+                <option>Amenazas</option>
+                <option>Otro incumplimiento</option>
+              </select>
+            </label>
+            <p class="patio-field-note">Demostración. Este formulario no envía el reporte.</p>
+            <button class="patio-button patio-button--secondary" type="submit" disabled>Enviar reporte · deshabilitado en la demo</button>
+          </form>
+        </details>
+      </template>
+
+      <template id="patio-mod-template">
+        <article class="patio-mod-item">
+          <h3 data-title></h3>
+          <p data-message></p>
+          <p class="patio-field-note" data-state></p>
+          <div class="patio-mod-actions">
+            <button class="patio-button patio-button--secondary" type="button" data-visibility>Ocultar</button>
+            <button class="patio-button patio-button--danger" type="button" data-delete>Eliminar ejemplo</button>
+          </div>
+        </article>
+      </template>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div><p class="footer-name">I.E. Fe y Alegría 02</p><p class="footer-copy">© 2026 I.E. Fe y Alegría 02</p></div>
+        <nav aria-label="Navegación secundaria">
+          <ul class="footer-links">
+            <li><a href="../index.html">Inicio</a></li><li><a href="orgullo.html">Orgullo FYA</a></li><li><a href="noticias.html">FYA Noticias</a></li><li><a href="aniversario.html">Especial 60 años</a></li><li><a href="cultura.html">Cultura</a></li><li><a href="sugerencias.html">Sugerencias</a></li><li><a href="patio-fya.html" aria-current="page">Patio FYA</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -76,6 +76,42 @@ document.addEventListener("DOMContentLoaded", () => {
     applyFilter("all");
   });
 
+  document.querySelectorAll(".recent-gallery-section").forEach((section) => {
+    const batches = Array.from(section.querySelectorAll(".recent-gallery-batch"));
+    const moreButton = section.querySelector("[data-gallery-more]");
+    const status = section.querySelector(".recent-gallery-status");
+
+    if (!moreButton || !status || batches.length < 2) {
+      return;
+    }
+
+    const total = section.querySelectorAll(".recent-photo").length;
+    let nextBatch = 1;
+    let visible = batches[0].querySelectorAll(".recent-photo").length;
+
+    batches.slice(nextBatch).forEach((batch) => {
+      batch.hidden = true;
+    });
+
+    const updateControls = () => {
+      status.textContent = `${visible} de ${total} fotografías visibles`;
+      moreButton.hidden = nextBatch === batches.length;
+    };
+
+    moreButton.addEventListener("click", () => {
+      const batch = batches[nextBatch];
+      const photos = batch.querySelectorAll(".recent-photo");
+
+      batch.hidden = false;
+      nextBatch += 1;
+      visible += photos.length;
+      updateControls();
+      photos[0].focus();
+    });
+
+    updateControls();
+  });
+
   const lightbox = document.querySelector(".gallery-lightbox");
 
   if (lightbox) {
